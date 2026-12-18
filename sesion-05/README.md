@@ -12,18 +12,20 @@ Cada proyecto se ejecuta desde su carpeta con `npm ci` y `npm run dev`. Para com
 
 ## 5.3 · [Optimización](optimizacion/src/App.tsx)
 
-El contador de `App` cambia con cada pulsación de «Incrementar». El componente `Resumen` cuenta números primos y solo depende de `limite`. Sin memoización repite todo el cálculo aunque solo cambie el contador. `const ResumenMemo = memo(Resumen);` permite a React omitir ese trabajo cuando la prop conserva su valor.
+El ejemplo de las diapositivas 312 y 313 muestra un contador y una lista de 1.000 elementos. Al pulsar «Incrementar» cambia `count`. En el ejemplo original, React vuelve a renderizar `App` e `ItemList` aunque la lista siga siendo la misma.
 
-Para reproducir la medición, fijar el límite en 100 000, desmarcar «Usar React.memo» y grabar cinco pulsaciones de «Incrementar» en el Profiler de React Developer Tools. Detener la grabación, activar la casilla y repetir. El cambio de modo queda fuera de ambas grabaciones porque monta de nuevo el componente.
+En [App.tsx](optimizacion/src/App.tsx), `const MemoizedItemList = memo(ItemList);` permite omitir el renderizado de la lista porque `items` conserva la misma referencia en el estado. Además, pasar `() => Array.from(...)` a `useState` evita construir un nuevo array que React descartaría en cada actualización del contador.
 
-Medición en Chrome en desarrollo con el motor de React Developer Tools 6.1.5. Los tiempos pueden variar según el equipo.
+### Comprobación con el Profiler
 
-| Modo | Renderizados de App | Renderizados de Resumen | Tiempo de renderizado por pulsación |
-| --- | ---: | ---: | --- |
-| Sin memo | 5 | 5 | 3,6 a 4,0 ms |
-| Con memo | 5 | 0 | 0,1 a 0,2 ms |
+En Chrome, con el motor de React Developer Tools 6.1.5, se grabaron cinco pulsaciones de «Incrementar» después de la carga inicial en cada versión. En ambas, el contador llegó a 5 y la lista mantuvo sus 1.000 elementos.
 
-Al cambiar el límite a 200 000, ambos modos volvieron a renderizar el resumen y mostraron 17 984 primos.
+| Versión | Renderizados de App | Renderizados de la lista |
+| --- | ---: | ---: |
+| Original | 5 | 5 |
+| Con memo e inicialización diferida | 5 | 0 |
+
+Para repetir la comparación, ejecutar `npm run dev` en `optimizacion`. Para la versión original, usar `<ItemList items={items} />` y quitar `() =>` delante de `Array.from`. Grabar las cinco pulsaciones en el Profiler, restaurar la versión optimizada y repetir la grabación. Excluir el montaje inicial en ambos casos.
 
 ## 5.4 · [Pruebas](pruebas/src/App.test.tsx)
 

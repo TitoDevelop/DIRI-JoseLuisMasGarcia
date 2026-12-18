@@ -1,11 +1,7 @@
 body { margin: 0; background: #edf3f1; color: #15362f; font: 1.1rem/1.5 system-ui, sans-serif; }
-main { max-width: 32rem; margin: 10vh auto; padding: clamp(1rem, 5vw, 3rem); background: white; border-radius: 1.5rem; }
-header { color: #176957; font-weight: 650; }
-h1 { line-height: 1.15; }
-section, label { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
-section { justify-content: space-between; padding: 1rem; margin: 2rem 0; background: #edf3f1; border-radius: 1rem; }
-output { font-size: 3rem; font-weight: bold; }
-button, select { font: inherit; border: 1px solid #176957; border-radius: .6rem; padding: .5rem .85rem; cursor: pointer; }
-button { color: white; background: #176957; }
+#root > div { max-width: 46rem; margin: 2rem auto; padding: 1.5rem; background: white; border-radius: 1rem; }
+h1 { margin-top: 0; font-size: 1.75rem; }
+button { font: inherit; border: 0; border-radius: .6rem; padding: .6rem 1rem; cursor: pointer; color: white; background: #176957; }
 button:hover { background: #104537; }
-input { accent-color: #176957; width: 1.2rem; height: 1.2rem; }
+#root > div > div { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .5rem; }
+#root > div > div > div { background: #edf3f1; padding: .6rem; border-radius: .4rem; text-align: center; }

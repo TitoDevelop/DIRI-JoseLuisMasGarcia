@@ -1,43 +1,34 @@
-import { memo, useState } from 'react';
+import { memo, useState, type FC } from 'react';
 
-function Resumen({ limite }: { limite: number }) {
-  let primos = 0;
-  for (let n = 2; n <= limite; n++) {
-    let divisor = 2;
-    while (divisor * divisor <= n && n % divisor !== 0) divisor++;
-    if (divisor * divisor > n) primos++;
-  }
-  return <p>Hay <strong>{primos}</strong> números primos entre 1 y {limite}.</p>;
+interface ItemListProps {
+  items: string[];
 }
 
-const ResumenMemo = memo(Resumen);
+const ItemList: FC<ItemListProps> = ({ items }) => {
+  return (
+    <div>
+      {items.map((item, index) => (
+        <div key={index}>{item}</div>
+      ))}
+    </div>
+  );
+};
 
-export default function App() {
-  const [contador, setContador] = useState(0);
-  const [limite, setLimite] = useState(100000);
-  const [optimizar, setOptimizar] = useState(true);
-  const Resultado = optimizar ? ResumenMemo : Resumen;
+const MemoizedItemList = memo(ItemList);
+
+const App: FC = () => {
+  const [count, setCount] = useState<number>(0);
+  const [items, _setItems] = useState<string[]>(
+    () => Array.from({ length: 1000 }, (_, i) => `Item ${i}`)
+  );
 
   return (
-    <main>
-      <header>DIRI · Actividad 5.3</header>
-      <h1>Contador y números primos</h1>
-      <section>
-        <output aria-label="Contador">{contador}</output>
-        <button onClick={() => setContador(c => c + 1)}>Incrementar</button>
-      </section>
-      <label>Límite del cálculo
-        <select value={limite} onChange={e => setLimite(Number(e.target.value))}>
-          <option value="100000">100 000</option>
-          <option value="200000">200 000</option>
-        </select>
-      </label>
-      <Resultado limite={limite} />
-      <label>
-        <input type="checkbox" checked={optimizar}
-          onChange={e => setOptimizar(e.target.checked)} />
-        Usar React.memo
-      </label>
-    </main>
+    <div>
+      <h1>Profiling en React</h1>
+      <button onClick={() => setCount(count + 1)}>Incrementar ({count})</button>
+      <MemoizedItemList items={items} />
+    </div>
   );
-}
+};
+
+export default App;
